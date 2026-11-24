@@ -1175,36 +1175,14 @@ const DICIEMBRE_2025 = 252000;
 const TRIMESTRE_2025_TOTAL = OCTUBRE_2025 + NOVIEMBRE_2025 + DICIEMBRE_2025;
 
 const CATALOG = {
-  // Promociones Aniversario — visibles solo en octubre 2026 (admin siempre las ve para capturas retroactivas)
-  aniversario:[
-    {name:"Aniv · 5 clases (-15%)",price:1573},
-    {name:"Aniv · 10 clases (-15%)",price:3060},
-    {name:"Aniv · 20 clases (-15%)",price:5780},
-    {name:"Aniv · 30 clases (-15%)",price:8160},
-    {name:"Aniv · Office 10 clases (-15%)",price:2040},
-    {name:"Aniv · Paquete 50 clases",price:13250},
-    {name:"Aniv · Paquete 100 clases",price:25000},
-    {name:"Aniv · Platinum 16 clases (-15%)",price:3740},
-    {name:"Aniv · Platinum 24 clases (-15%)",price:4165},
-    {name:"Aniv · Ilimitado All Access (-15%)",price:4760},
-    {name:"Aniv · ARTZ Ilimitado (-15%)",price:3060},
-    {name:"Aniv · ZUDA Student 8 clases (-15%)",price:1699},
-    {name:"Aniv · ZUDA Student 16 clases (-15%)",price:2804},
-    {name:"Aniv · ZUDA BLACK 12 MSI",price:64000},
-    {name:"Aniv · ZUDA BLACK Matrimonial",price:99000},
-    {name:"Aniv · ZUDA BLACK Contado",price:58000},
-    {name:"Aniv · ZUDA BLACK +1 Mes (Promo Renovación)",price:58000}
-  ],
-  // Buen Fin — visible solo del 13 al 17 de noviembre 2026 (admin siempre la ve)
-  buenfin:[{name:"Buen Fin 5+1",price:1850},{name:"Buen Fin 10+2",price:3600}],
   paquete:[{name:"1 clase",price:380},{name:"3 clases (primera vez)",price:949},{name:"5 clases",price:1850},{name:"10 clases",price:3600},{name:"20 clases",price:6800},{name:"30 clases",price:9600},{name:"Office 10 clases",price:2400},{name:"100 clases",price:25000}],
   promociones:[{name:"5 clases + 1 gratis",price:1850},{name:"10 clases + 2 gratis",price:3600},{name:"20 clases + 3 gratis",price:6800},{name:"Membresía Familiar 16 clases",price:4000},{name:"Este 15 compra 15",price:4800}],
   mensualidad:[{name:"Platinum 16 clases",price:4400},{name:"Platinum 24 clases",price:4900},{name:"Ilimitado All Access",price:5600},{name:"ARTZ Ilimitado",price:3600},{name:"ZUDA Student 8 clases",price:1999},{name:"ZUDA Student 16 clases",price:3299}],
-  anualidad:[{name:"Zuda Black All Access",price:58000}],
+  anualidad:[{name:"ZUDA BLACK 12 MSI",price:64000},{name:"ZUDA BLACK Matrimonial",price:99000},{name:"ZUDA BLACK Contado",price:58000},{name:"ZUDA BLACK +1 Mes (Renovación)",price:58000}],
   cubo:[{name:"Cubo All Access mensual",price:3400}],
   recovery:[{name:"Recovery primera vez",price:250},{name:"Recovery 1 sesión",price:300},{name:"Recovery 5 sesiones",price:1450},{name:"Recovery 10 sesiones",price:2800},{name:"Terapia de Descarga",price:950},{name:"Paquete 3 Terapias de Descarga",price:2600}],
   bebidas:[{name:"Agua Zoé 500 ml",price:35},{name:"Agua Zoé 900 ml",price:45},{name:"Caja Electrolitos LMNT",price:1100},{name:"Sobre Electrolitos LMNT",price:40}],
-  merch:[{name:"Calcetines Pilates",price:299},{name:"Tote Bag",price:350},{name:"Pullover",price:899},{name:"Player",price:499},{name:"Gorra",price:499},{name:"Hoodie",price:999}],
+  merch:[{name:"Calcetines Pilates",price:299},{name:"Tote Bag",price:350},{name:"Pullover",price:899},{name:"Player",price:499},{name:"Gorra",price:499},{name:"Hoodie",price:999},{name:"Room Spray 01",price:560}],
   wellness:[{name:"InBody Socios",price:199},{name:"InBody Regular",price:299}],
   eventos:[{name:"ZUDA SWITCH",price:600}],
   otros:[{name:"Clase Privada",price:8000},{name:"Capacitación Sculpt",price:4000}],
@@ -1219,7 +1197,7 @@ let currentUser = null;
 // Categorías con vigencia: aniversario solo en octubre 2026 (admin la ve siempre)
 // Categorías con vigencia (fechas inclusive, hora CDMX). Admin las ve siempre para capturas retroactivas.
 // Categorías que no aceptan descuentos adicionales
-const CAT_SIN_DESCUENTO = ['aniversario', 'buenfin'];
+const CAT_SIN_DESCUENTO = []; // ej. ['aniversario'] — agregar aquí promos futuras
 const CAT_VIGENCIA = {
   aniversario: ['2026-10-01', '2026-10-31'],
   buenfin:     ['2026-11-13', '2026-11-17']
