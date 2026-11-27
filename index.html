@@ -1175,6 +1175,8 @@ const DICIEMBRE_2025 = 252000;
 const TRIMESTRE_2025_TOTAL = OCTUBRE_2025 + NOVIEMBRE_2025 + DICIEMBRE_2025;
 
 const CATALOG = {
+  // Black Friday — visible desde el 27 de noviembre 2026; sin descuentos adicionales
+  blackfriday:[{name:"Black Friday 5+1",price:1850}],
   paquete:[{name:"1 clase",price:380},{name:"3 clases (primera vez)",price:949},{name:"5 clases",price:1850},{name:"10 clases",price:3600},{name:"20 clases",price:6800},{name:"30 clases",price:9600},{name:"Office 10 clases",price:2400},{name:"100 clases",price:25000}],
   promociones:[{name:"5 clases + 1 gratis",price:1850},{name:"10 clases + 2 gratis",price:3600},{name:"20 clases + 3 gratis",price:6800},{name:"Membresía Familiar 16 clases",price:4000},{name:"Este 15 compra 15",price:4800}],
   mensualidad:[{name:"Platinum 16 clases",price:4400},{name:"Platinum 24 clases",price:4900},{name:"Ilimitado All Access",price:5600},{name:"ARTZ Ilimitado",price:3600},{name:"ZUDA Student 8 clases",price:1999},{name:"ZUDA Student 16 clases",price:3299}],
@@ -1188,7 +1190,7 @@ const CATALOG = {
   otros:[{name:"Clase Privada",price:8000},{name:"Capacitación Sculpt",price:4000}],
   creditos:[{name:"Credito Extra Mem Lim",price:300},{name:"Credito Extra VIP",price:240}]
 };
-const CAT_LABELS = {aniversario:'★ Promociones Aniversario',buenfin:'★ Buen Fin',paquete:'Paquetes',mensualidad:'Mensualidad',anualidad:'Anualidad',teens:'Teens',cubo:'Cubo',recovery:'Recovery',bebidas:'Alimentos y Bebidas',merch:'Merch',wellness:'Zuda Wellness',promociones:'Promociones',eventos:'Eventos',otros:'Otros',creditos:'Créditos'};
+const CAT_LABELS = {blackfriday:'★ Black Friday',aniversario:'★ Promociones Aniversario',buenfin:'★ Buen Fin',paquete:'Paquetes',mensualidad:'Mensualidad',anualidad:'Anualidad',teens:'Teens',cubo:'Cubo',recovery:'Recovery',bebidas:'Alimentos y Bebidas',merch:'Merch',wellness:'Zuda Wellness',promociones:'Promociones',eventos:'Eventos',otros:'Otros',creditos:'Créditos'};
 
 // Quién aparece en listas de venta: staff, managers y admins que venden sin bono (sinBono)
 function esVendedor(k) { const u = USERS[k]; return !u.isDirector && (!u.isAdmin || !!u.sinBono); }
@@ -1197,8 +1199,9 @@ let currentUser = null;
 // Categorías con vigencia: aniversario solo en octubre 2026 (admin la ve siempre)
 // Categorías con vigencia (fechas inclusive, hora CDMX). Admin las ve siempre para capturas retroactivas.
 // Categorías que no aceptan descuentos adicionales
-const CAT_SIN_DESCUENTO = []; // ej. ['aniversario'] — agregar aquí promos futuras
+const CAT_SIN_DESCUENTO = ['blackfriday']; // ej. ['aniversario'] — agregar aquí promos futuras
 const CAT_VIGENCIA = {
+  blackfriday: ['2026-11-27', '2099-12-31'],   // fin pendiente de confirmar
   aniversario: ['2026-10-01', '2026-10-31'],
   buenfin:     ['2026-11-13', '2026-11-17']
 };
